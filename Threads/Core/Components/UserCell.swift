@@ -2,21 +2,19 @@
 //  UserCell.swift
 //  Threads
 //
-//  Created by Saurabh Dhingra on 30/09/25.
-//
 
 import SwiftUI
 
 struct UserCell: View {
+    let user: User
+
     var body: some View {
         HStack {
-            CircularProfileImageView(image: "anil")
+            CircularProfileImageView(user: user, size: .small)
 
             VStack(alignment: .leading) {
-                Text("dhinadhindha")
-                    .fontWeight(.semibold)
-
-                Text("Anil Kapoor")
+                Text(user.username).fontWeight(.semibold)
+                Text(user.fullname)
             }
             .font(.footnote)
 
@@ -30,6 +28,7 @@ struct UserCell: View {
                     RoundedRectangle(cornerRadius: 10)
                         .stroke(Color(.systemGray4), lineWidth: 1)
                 }
-        }.padding(.horizontal)
+        }
+        .padding(.horizontal)
     }
 }

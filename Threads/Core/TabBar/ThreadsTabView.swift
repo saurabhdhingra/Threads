@@ -2,58 +2,48 @@
 //  ThreadsTabView.swift
 //  Threads
 //
-//  Created by Saurabh Dhingra on 29/09/25.
-//
 
 import SwiftUI
 
 struct ThreadsTabView: View {
     @State private var selectedTab = 0
-    
+    @State private var previousTab = 0
+    @State private var showComposer = false
+
     var body: some View {
-        TabView(selection: $selectedTab){
+        TabView(selection: $selectedTab) {
             FeedView()
-                .tabItem {
-                    Image(systemName : selectedTab == 0 ? "house.fill" : "house")
-                        .environment(\.symbolVariants, selectedTab == 0 ? .fill : .none)
-                }
-                .onAppear { selectedTab = 0}
+                .tabItem { Image(systemName: selectedTab == 0 ? "house.fill" : "house") }
                 .tag(0)
-            
-            Text("Explore")
-                .tabItem {
-                        Image(systemName: "magnifyingglass")
-                }
-                .onAppear { selectedTab = 1 }
+
+            ExploreView()
+                .tabItem { Image(systemName: "magnifyingglass") }
                 .tag(1)
 
-            Text("Upload Thread")
-                .tabItem {
-                        Image(systemName: "plus")
-                }
-                .onAppear { selectedTab = 2 }
+            // The "+" tab presents the composer as a sheet instead of switching.
+            Color.clear
+                .tabItem { Image(systemName: "plus") }
                 .tag(2)
 
-            Text("Activity")
-                .tabItem {
-                    Image(systemName : selectedTab == 3 ? "heart.fill" : "heart")
-                        .environment(\.symbolVariants, selectedTab == 3 ? .fill : .none)
-                }
-                .onAppear { selectedTab = 3 }
+            ActivityView()
+                .tabItem { Image(systemName: selectedTab == 3 ? "heart.fill" : "heart") }
                 .tag(3)
 
-            Text("Profile")
-                .tabItem {
-                    Image(systemName : selectedTab == 4 ? "person.fill" : "person")
-                        .environment(\.symbolVariants, selectedTab == 4 ? .fill : .none)
-                }
-                .onAppear { selectedTab = 4 }
+            CurrentUserProfileView()
+                .tabItem { Image(systemName: selectedTab == 4 ? "person.fill" : "person") }
                 .tag(4)
-
-        }.tint(.black)
+        }
+        .tint(.primary)
+        .onChange(of: selectedTab) { oldValue, newValue in
+            if newValue == 2 {
+                showComposer = true
+                selectedTab = previousTab
+            } else {
+                previousTab = newValue
+            }
+        }
+        .sheet(isPresented: $showComposer) {
+            ThreadCreationView()
+        }
     }
-}
-
-#Preview {
-    ThreadsTabView()
 }

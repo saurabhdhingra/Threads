@@ -2,16 +2,17 @@
 //  ThreadsApp.swift
 //  Threads
 //
-//  Created by Saurabh Dhingra on 29/09/25.
-//
 
 import SwiftUI
 
 @main
 struct ThreadsApp: App {
+    @StateObject private var store = ThreadStore()
+
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environmentObject(store)
         }
     }
 }

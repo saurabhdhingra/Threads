@@ -2,11 +2,19 @@
 //  ThreadCreationViewModel.swift
 //  Threads
 //
-//  Created by Saurabh Dhingra on 01/10/25.
+//  The composer drives the ThreadStore directly; this view model is kept as a
+//  small holder for draft state should the composer grow.
 //
 
 import Foundation
+import Combine
 
-class ThreadCreationViewModel: Observable {
-    
+@MainActor
+final class ThreadCreationViewModel: ObservableObject {
+    @Published var caption: String = ""
+    @Published var imageData: Data?
+
+    var canPost: Bool {
+        !caption.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || imageData != nil
+    }
 }

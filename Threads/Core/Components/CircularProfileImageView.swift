@@ -2,17 +2,40 @@
 //  CircularProfileImageView.swift
 //  Threads
 //
-//  Created by Saurabh Dhingra on 30/09/25.
-//
 
 import SwiftUI
 
+enum ProfileImageSize {
+    case xSmall, small, medium, large
+
+    var dimension: CGFloat {
+        switch self {
+        case .xSmall: return 28
+        case .small: return 40
+        case .medium: return 48
+        case .large: return 80
+        }
+    }
+}
+
 struct CircularProfileImageView: View {
+    var user: User?
+    var size: ProfileImageSize = .small
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        Image(systemName: user?.avatarSymbol ?? "person.crop.circle.fill")
+            .resizable()
+            .scaledToFit()
+            .foregroundStyle(Color(.systemGray3))
+            .frame(width: size.dimension, height: size.dimension)
+            .clipShape(Circle())
+            .background(
+                Circle().fill(Color(.systemGray6))
+            )
+            .clipShape(Circle())
     }
 }
 
 #Preview {
-    CircularProfileImageView()
+    CircularProfileImageView(user: .current, size: .large)
 }
